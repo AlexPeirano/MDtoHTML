@@ -142,8 +142,10 @@ b {
   color: var(--pink);
 }
 
+/* narrow screens: no room for vivid sides, so a light veil over the whole sky */
 @media (max-width: 900px) {
-  body::before { background: rgba(var(--bg-rgb), 0.9); }
+  body::before { background: rgba(var(--bg-rgb), 0.45); }
+  .sky img { width: max(calc(var(--w) * 1.4), 110px); }
 }
 
 @media (max-width: 600px) {
