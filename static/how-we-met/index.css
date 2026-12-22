@@ -1,0 +1,151 @@
+:root {
+  --pink: #f135c6;
+  --bg: #55504f;          /* page colour */
+  --bg-rgb: 85, 80, 79;   /* same colour, for the calm band */
+  --text: #ffffff;
+  --column: 34em;
+}
+
+html {
+  background: var(--bg);
+  min-height: 100%;
+}
+
+/* the sky: Bohemian-matrix galaxies scattered over the whole page.
+   Positions, sizes, angles and opacities are set per image in template.html */
+.sky {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sky img {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: max(var(--w), 70px);
+  height: auto;
+  opacity: var(--o);
+  transform: rotate(var(--r));
+  will-change: transform;
+  animation: drift var(--t, 60s) ease-in-out var(--d, 0s) infinite alternate;
+}
+
+/* slow drift: each galaxy floats a little and turns a few degrees, back and forth.
+   Five different paths, mixed so neighbours never move together. */
+.sky img:nth-child(5n + 1) { --dx: 4vw;  --dy: 3vh;  --spin: 8deg;  --t: 70s; --d: -12s; }
+.sky img:nth-child(5n + 2) { --dx: -5vw; --dy: 2vh;  --spin: -6deg; --t: 55s; --d: -40s; }
+.sky img:nth-child(5n + 3) { --dx: 3vw;  --dy: -4vh; --spin: 10deg; --t: 85s; --d: -25s; }
+.sky img:nth-child(5n + 4) { --dx: -3vw; --dy: -3vh; --spin: -9deg; --t: 45s; --d: -5s; }
+.sky img:nth-child(5n + 5) { --dx: 5vw;  --dy: -2vh; --spin: 5deg;  --t: 95s; --d: -60s; }
+
+@keyframes drift {
+  from { transform: translate(0, 0) rotate(var(--r)); }
+  to   { transform: translate(var(--dx), var(--dy)) rotate(calc(var(--r) + var(--spin))); }
+}
+
+/* people who ask their system for less motion get a still sky */
+@media (prefers-reduced-motion: reduce) {
+  .sky img { animation: none; }
+}
+
+/* calm band: the galaxies fade out behind the text column and stay vivid on the sides */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    to right,
+    rgba(var(--bg-rgb), 0) 0,
+    rgba(var(--bg-rgb), 0) calc(50% - 620px),
+    rgba(var(--bg-rgb), 0.88) calc(50% - 400px),
+    rgba(var(--bg-rgb), 0.88) calc(50% + 400px),
+    rgba(var(--bg-rgb), 0) calc(50% + 620px),
+    rgba(var(--bg-rgb), 0) 100%
+  );
+}
+
+body {
+  position: relative;
+  min-height: 100vh;
+  margin: 0;
+  padding: 14vh 20px 20vh;
+  color: var(--text);
+  font-family: "IBM Plex Sans", Helvetica, Arial, sans-serif;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.7;
+}
+
+article {
+  max-width: var(--column);
+  margin: 0 auto;
+}
+
+h1 {
+  font-size: clamp(3rem, 8vw, 5.5rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  margin: 0 0 0.25em;
+}
+
+/* subtitle under the title */
+h6 {
+  font-size: 0.8em;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--pink);
+  margin: 0 0 3em;
+}
+
+p {
+  margin: 0 0 1.2em;
+}
+
+/* chapter titles (## in the note) */
+h2 {
+  font-size: 1.35em;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin: 2.6em 0 1em;
+}
+
+h6 + h2 {
+  margin-top: 0;
+}
+
+/* drop cap on the first paragraph of the text */
+article p:first-of-type::first-letter {
+  float: left;
+  font-size: 4.4em;
+  font-weight: 700;
+  line-height: 0.82;
+  color: var(--pink);
+  margin: 0.06em 0.1em 0 0;
+}
+
+/* emphasis */
+i {
+  font-style: italic;
+}
+
+/* spoken lines: build.sh wraps them in **...**, which the generator writes as <b> */
+b {
+  font-style: italic;
+  font-weight: 600;
+  color: var(--pink);
+}
+
+@media (max-width: 900px) {
+  body::before { background: rgba(var(--bg-rgb), 0.9); }
+}
+
+@media (max-width: 600px) {
+  body { padding: 8vh 16px 14vh; font-size: 19px; }
+}
