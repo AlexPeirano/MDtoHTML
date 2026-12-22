@@ -4,6 +4,8 @@ small homegrown organic HTML from markdown generator.
 
 Plain Python, no dependencies. Markdown goes in, HTML comes out.
 
+[little blog made with the static generator](https://alexpeirano.github.io/MDtoHTML/how-we-met/)
+
 ## How it works
 
 The generator reads everything **relative to the folder you run it from**:
